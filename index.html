@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Do you love me 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:#fde6e0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:"Segoe UI",sans-serif;
+  overflow:hidden;
+}
+
+.card{text-align:center;z-index:2}
+img.main{width:120px;margin-bottom:10px}
+h2{margin:10px 0;font-weight:600}
+
+.buttons{
+  position:relative;
+  height:120px;
+  width:360px; /* wider area */
+  margin:15px auto 0;
+}
+
+button{
+  padding:8px 18px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  background:white;
+  font-size:14px;
+  box-shadow:0 4px 8px rgba(0,0,0,.15);
+}
+
+#yes{
+  position:absolute;
+  left:0;
+  top:40px;
+}
+
+#no{
+  position:absolute;
+  right:0;
+  top:40px;
+}
+
+/* Cry animation */
+.cry{animation:cry .6s infinite}
+@keyframes cry{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-3px)}
+  50%{transform:translateX(3px)}
+  75%{transform:translateX(-3px)}
+  100%{transform:translateX(0)}
+}
+
+/* Falling hearts & petals */
+.fall{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+
+/* Love popup */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.3);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:5;
+}
+
+.love-box{
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  width:330px;
+  text-align:center;
+  animation:pop .6s ease;
+}
+.love-box img{width:100px;margin-bottom:10px}
+.love-box p{font-size:14px;line-height:1.45}
+
+@keyframes pop{
+  0%{transform:scale(.4);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img id="image" class="main" src="https://media.tenor.com/z0bipeCPvawAAAAM/happy-birthday-iccychan.gif">
+  <h2 id="question">Do you love me? 😊</h2>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onclick="noClick()">No</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="love-box">
+    <img src="https://c.tenor.com/mfC-cc_TL_sAAAAC/tenor.gif">
+    <p>
+      <strong>I LOVE YOU FOREVER AND EVER</strong><br><br>
+      and will love you till my last breath ❤️<br>
+      will never let you cry<br>
+      your scars are now mine too<br><br>
+      if life repeats 1000 time<br>
+      i will choose you every single time<br><br>
+      <strong>I LOVE YOU IN EVERY UNIVERSE 💞</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+let noCount = 0;
+
+const noBtn = document.getElementById("no");
+const q = document.getElementById("question");
+const img = document.getElementById("image");
+const overlay = document.getElementById("overlay");
+
+function noClick(){
+  noCount++;
+
+  if(noCount === 1){
+    q.innerText = "Ek baar fir soch lo 😢";
+    img.src = "https://media.tenor.com/J1NAsW3ehq8AAAAi/disturbing-godain.gif";
+  }
+
+  if(noCount === 2){
+    noBtn.addEventListener("mouseover", dodge);
+  }
+
+  if(noCount === 3){
+    q.innerText = "Maan jaao na cutie please 😭😭";
+    img.src = "https://c.tenor.com/7zfJK1SOYxoAAAAC/tenor.gif";
+  }
+
+  if(noCount === 4){
+    q.innerText = "Khana vi bana leta hu, bartan vi dho lunga 😭";
+    q.classList.add("cry");
+    img.classList.add("cry");
+  }
+}
+
+function dodge(){
+  // BIG dodge distance but stays right side
+  const x = 160 + Math.random() * 140; // horizontal chaos
+  const y = Math.random() * 100 - 50; // vertical chaos
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClick(){
+  q.innerText = "I knew it 🥰💖";
+  startRain();
+  overlay.style.display = "flex";
+}
+
+function startRain(){
+  setInterval(()=>{
+    const el = document.createElement("div");
+    el.className = "fall";
+    el.innerText = Math.random() > 0.5 ? "🌸" : "💖";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = 2 + Math.random() * 3 + "s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),5000);
+  },180);
+}
+</script>
+
+</body>
+</html>
+
+
